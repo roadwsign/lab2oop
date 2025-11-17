@@ -1,0 +1,90 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="lab2.MainPage"
+             Title="XML Analyzer">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,10"
+            Spacing="15">
+
+            <Label Text="1. Завантаження та Трансформація" FontSize="Medium" FontAttributes="Bold" />
+
+            <Button x:Name="BtnLoadXml" Text="1. Завантажити XML" Clicked="OnBtnLoadXmlClicked" />
+            <Label x:Name="LblLoadedFile" Text="XML-файл не завантажено" FontSize="Small" />
+
+            <Button x:Name="BtnLoadXsl" Text="2. Завантажити XSL" Clicked="OnBtnLoadXslClicked" Margin="0,10,0,0" />
+            <Label x:Name="LblLoadedXslFile" Text="XSL-файл не завантажено" FontSize="Small" />
+
+            <Button x:Name="BtnTransform" Text="3. Трансформувати в HTML" Clicked="OnBtnTransformClicked" Margin="0,10,0,0" />
+            <BoxView HeightRequest="1" Color="Gray" Margin="0,10" />
+
+            <Label Text="2. Параметри Пошуку" FontSize="Medium" FontAttributes="Bold" />
+            <Label Text="Метод аналізу:" />
+            <Picker x:Name="PickerStrategy" SelectedIndex="0">
+                <Picker.ItemsSource>
+                    <x:Array Type="{x:Type x:String}">
+                        <x:String>LINQ to XML</x:String>
+                        <x:String>DOM API</x:String>
+                        <x:String>SAX API</x:String>
+                    </x:Array>
+                </Picker.ItemsSource>
+            </Picker>
+
+            <Label Text="Факультет:" />
+            <Picker x:Name="PickerFaculty" Title="Всі факультети" />
+            <Label Text="Кафедра:" />
+            <Picker x:Name="PickerDepartment" Title="Всі кафедри" />
+            <Label Text="П.І.П.:" />
+            <Entry x:Name="EntryName" Placeholder="Частина імені" />
+
+            <Label Text="Курс (Рік):" />
+            <Entry x:Name="EntryYear" Placeholder="1, 2, 3..." Keyboard="Numeric" />
+            <Label Text="Ключове слово:" />
+            <Entry x:Name="EntryKeyword" Placeholder="Пошук по слову" />
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10" Margin="0,10,0,0">
+                <Button Grid.Column="0" x:Name="BtnSearch" Text="Пошук" Clicked="OnBtnSearchClicked" />
+                <Button Grid.Column="1" x:Name="BtnClear" Text="Очистити" Clicked="OnBtnClearClicked" />
+            </Grid>
+
+            <BoxView HeightRequest="1" Color="Gray" Margin="0,10" />
+
+            <Label Text="3. Результати Пошуку" FontSize="Medium" FontAttributes="Bold" />
+
+            <Grid ColumnDefinitions="2*, 1*, 1*, 2*, 1*, 1*" ColumnSpacing="5" Padding="5,0">
+                <Label Grid.Column="0" Text="ПІП" FontAttributes="Bold" FontSize="Micro" />
+                <Label Grid.Column="1" Text="Факультет" FontAttributes="Bold" FontSize="Micro" />
+                <Label Grid.Column="2" Text="Курс" FontAttributes="Bold" FontSize="Micro" />
+                <Label Grid.Column="3" Text="Дисципліна" FontAttributes="Bold" FontSize="Micro" />
+                <Label Grid.Column="4" Text="Контроль" FontAttributes="Bold" FontSize="Micro" />
+                <Label Grid.Column="5" Text="Оцінка" FontAttributes="Bold" FontSize="Micro" />
+            </Grid>
+
+            <ListView x:Name="ResultsListView" HeightRequest="300" RowHeight="60">
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <ViewCell>
+                            <Grid ColumnDefinitions="2*, 1*, 1*, 2*, 1*, 1*" ColumnSpacing="5" Padding="5,0">
+                                <Label Grid.Column="0" Text="{Binding Name}" FontSize="Micro" LineBreakMode="TailTruncation" />
+                                <Label Grid.Column="1" Text="{Binding Faculty}" FontSize="Micro" />
+                                <Label Grid.Column="2" Text="{Binding Year}" FontSize="Micro" />
+                                <Label Grid.Column="3" Text="{Binding DisciplineTitle}" FontSize="Micro" />
+                                <Label Grid.Column="4" Text="{Binding ControlType}" FontSize="Micro" />
+                                <Label Grid.Column="5" Text="{Binding Grade}" FontSize="Micro" />
+                            </Grid>
+                        </ViewCell>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+            <Label Text="4. Результат Трансформації (HTML)" FontSize="Medium" FontAttributes="Bold" Margin="0,10,0,0" />
+            <WebView x:Name="HtmlWebView" HeightRequest="300" />
+
+            <BoxView HeightRequest="1" Color="Gray" Margin="0,10" />
+
+            <Button x:Name="BtnExit" Text="Вихід" Clicked="OnBtnExitClicked" BackgroundColor="DarkRed" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
